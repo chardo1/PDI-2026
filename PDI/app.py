@@ -24,7 +24,11 @@ class calculadora(QMainWindow):
         self.ui.suma.clicked.connect(lambda: self.agregar("+"))
         self.ui.resta.clicked.connect(lambda: self.agregar("-"))
         self.ui.por.clicked.connect(lambda: self.agregar("*"))
-        self.ui.div.clicked.connect(lambda: self.agregar("÷"))
+        self.ui.div.clicked.connect(lambda: self.agregar("/"))
+        self.ui.coma.clicked.connect(lambda: self.agregar("."))
+        self.ui.borrar.clicked.connect(self.borrar_ultimo)
+        self.ui.delnum.clicked.connect(self.borrar_numero)   
+        self.ui.percent.clicked.connect(self.porcentaje)
 
         self.ui.igual.clicked.connect(self.calcular)
 
@@ -39,14 +43,38 @@ class calculadora(QMainWindow):
             resultado = str(eval(self.expresion))
             self.ui.pantalla.setText(resultado)
             self.expresion = resultado
-            except Exception:
+        except Exception:
                 self.ui.pantalla.setText("Error")
                 self.expresion = ""
     def limpiar(self):
         self.expresion = ""
         self.ui.pantalla.setText("")
+    def borrar_ultimo(self):
+        self.expresion = self.expresion[:-1]
+        self.ui.pantalla.setText(self.expresion)
+
+    def borrar_numero(self):
+        self.expresion = re.sub(r"[\d.]+$", "", self.expresion)
+        self.ui.pantalla.setText(self.expresion)
+
+    def porcentaje(self):
+        m = re.search(r"([+\-*/])(\d+\.?\d*)$", self.expresion)
+        if not m:
+            return  
+        operador = m.group(1)
+        b = float(m.group(2))
+        try:
+            a = eval(self.expresion[:m.start()]) 
+        except Exception:
+            return
+        if operador in "+-":
+            valor = a * b / 100
+        else:
+            valor = b / 100 
+        self.expresion = self.expresion[:m.start()] + operador + str(round(valor, 10))
+        self.ui.pantalla.setText(self.expresion)
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    ventana = Calculadora()
+    ventana = calculadora()
     ventana.show()
     sys.exit(app.exec())
