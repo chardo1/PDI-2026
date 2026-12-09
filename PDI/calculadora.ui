@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
+ <class>Calculadora</class>
+ <widget class="QMainWindow" name="Calculadora">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -173,7 +173,7 @@
      <string>=</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="mas">
+   <widget class="QPushButton" name="suma">
     <property name="geometry">
      <rect>
       <x>310</x>
@@ -186,7 +186,7 @@
      <string>+</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="menos">
+   <widget class="QPushButton" name="resta">
     <property name="geometry">
      <rect>
       <x>310</x>
@@ -225,7 +225,7 @@
      <string>÷</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="del">
+   <widget class="QPushButton" name="borrar">
     <property name="geometry">
      <rect>
       <x>310</x>
@@ -238,7 +238,7 @@
      <string>&lt;-</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="delall">
+   <widget class="QPushButton" name="clear">
     <property name="geometry">
      <rect>
       <x>270</x>
@@ -288,16 +288,7 @@
     </property>
    </widget>
   </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>800</width>
-     <height>22</height>
-    </rect>
-   </property>
-  </widget>
+  <widget class="QMenuBar" name="menubar"/>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
  <resources/>
